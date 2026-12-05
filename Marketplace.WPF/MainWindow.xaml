@@ -1,0 +1,32 @@
+<Window x:Class="Marketplace.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Marketplace" Height="780" Width="1240" MinHeight="650" MinWidth="950"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource PageBrush}">
+    <DockPanel LastChildFill="True">
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="0,0,0,1" Padding="14,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="MARKETPLACE" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="4,0,18,0" />
+                    <Button Content="Каталог" Click="Catalog_Click" />
+                    <Button x:Name="FavoritesButton" Content="Избранное" Click="Favorites_Click" Visibility="Collapsed" />
+                    <Button x:Name="CartButton" Content="Корзина" Click="Cart_Click" Visibility="Collapsed" />
+                    <Button x:Name="OrdersButton" Content="Мои заказы" Click="Orders_Click" Visibility="Collapsed" />
+                    <Button x:Name="AdminButton" Content="Администрирование" Click="Admin_Click" Visibility="Collapsed" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserText" VerticalAlignment="Center" Margin="8,0" Foreground="{StaticResource MutedBrush}" />
+                    <Button x:Name="LoginButton" Content="Войти" Click="Login_Click" />
+                    <Button x:Name="RegisterButton" Content="Регистрация" Click="Register_Click" />
+                    <Button x:Name="LogoutButton" Content="Выйти" Click="Logout_Click" Visibility="Collapsed" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        <ContentControl x:Name="PageHost" />
+    </DockPanel>
+</Window>
